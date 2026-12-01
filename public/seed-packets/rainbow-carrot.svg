@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-labelledby="title">
+  <title id="title">BBSeeds Cosmic Purple Mix rainbow carrot seed bag</title>
+  <defs>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#e9e9e5"/>
+      <stop offset=".12" stop-color="#fff"/>
+      <stop offset=".86" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e8e8e4"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-15%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#444" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="m110 67 25-20h210l25 20-14 399q-106 25-232 0z" fill="url(#bag)" stroke="#d4d5d0" stroke-width="2"/>
+    <path d="m110 67 38 7-11 386-23 6zM370 67l-38 7 11 386 23 6z" fill="#7881b3"/>
+    <path d="m110 67 25-20h210l25 20-10 15H120z" fill="#f3f4ef" stroke="#d4d5d0" stroke-width="2"/>
+    <path d="M124 87h232v8H124z" fill="#d2d3cd"/>
+    <path d="M137 110h206v50H137z" fill="#fff" stroke="#e1e2dd"/>
+    <text x="240" y="133" text-anchor="middle" fill="#18864d" font-family="Georgia,serif" font-size="21" font-weight="700" letter-spacing="2">BBSEEDS</text>
+    <text x="240" y="151" text-anchor="middle" fill="#6b7369" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">QUALITY GARDEN SEEDS</text>
+    <path d="M155 177h170v173H155z" fill="#f8f6ee" stroke="#e7e2d4"/>
+    <g fill="#62814c">
+      <path d="M221 224c-16-25-10-39 6-46 10 19 7 33-6 46z"/>
+      <path d="M235 221c-7-28 2-39 19-39 3 20-4 32-19 39z"/>
+      <path d="M249 224c3-28 16-36 31-28-4 20-14 30-31 28z"/>
+    </g>
+    <path d="M210 230q30-26 60 0l-14 77q-3 17-16 25-13-8-16-25z" fill="#76528e"/>
+    <path d="M225 232q15-9 24-7v99q-5 3-9-4z" fill="#a986b8" opacity=".75"/>
+    <path d="M216 254h48m-42 22h36m-30 20h24" stroke="#58416f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <text x="240" y="349" text-anchor="middle" fill="#263e30" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1">COSMIC PURPLE MIX</text>
+    <path d="M139 377h202v81q-100 18-202 0z" fill="#5e4d7b"/>
+    <text x="240" y="419" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">CARROT SEEDS</text>
+    <path d="M174 436h132" stroke="#dfd8eb" stroke-width="2" opacity=".8"/>
+    <path d="M155 470q85 18 170 0" fill="none" stroke="#d7d8d1" stroke-width="2"/>
+  </g>
+</svg>

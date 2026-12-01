@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-body: 'Roboto', Arial, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-size-caption: 9px;
+  --font-size-small: 11px;
+  --font-size-body: 14px;
+  --font-size-body-large: 16px;
+
+  --color-ink: #171715;
+  --color-text: #29261e;
+  --color-muted: #746749;
+  --color-muted-soft: #897e66;
+  --color-gold: #b58b00;
+  --color-gold-dark: #8a6900;
+  --color-gold-light: #f2e3b2;
+  --color-gold-wash: #f5e8b3;
+  --color-gold-wash-hover: #ead88f;
+  --color-gold-pale: #f9f1d7;
+  --color-gold-tint: #f5efd9;
+  --color-gold-border: #d6bd69;
+  --color-gold-line: #c5a334;
+  --color-gold-strong: #e3b728;
+  --color-gold-highlight: #e1bc25;
+  --color-gold-caption: #d4b44c;
+  --color-hero-background: #fff9e8;
+  --color-hero-dot: #e6ca55;
+  --color-cream: #fffaf0;
+  --color-surface: #fffdf6;
+  --color-white: #ffffff;
+  --color-section: var(--color-hero-background);
+  --color-section-muted: var(--color-hero-background);
+  --color-photo-placeholder: #f1e8cc;
+  --color-photo-placeholder-soft: #e8e2ce;
+  --color-border: #eadfb9;
+  --color-border-soft: #e7dcc0;
+  --color-rating-empty: #d7d1bd;
+  --color-forest-hover: #2a543e;
+  --color-dark-surface: #181714;
+  --color-copy-light: #ded4b1;
+
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  color: white;
+  background: var(--color-gold);
+}
