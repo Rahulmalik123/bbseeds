@@ -5,11 +5,11 @@ type ProductEnquiryFormProps = {
   productName: string
 }
 
-const ENQUIRY_EMAIL = 'bhalsibrotherseeds0075@gmail.com'
+const ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/bhalsibrotherseeds0075@gmail.com'
 const INDIAN_STATES = getStates()
 
 export function ProductEnquiryForm({ productName }: ProductEnquiryFormProps) {
-  const [emailUrl, setEmailUrl] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [submissionStatus, setSubmissionStatus] = useState('')
   const [selectedState, setSelectedState] = useState('')
   const [district, setDistrict] = useState('')
@@ -17,34 +17,57 @@ export function ProductEnquiryForm({ productName }: ProductEnquiryFormProps) {
     ? getDistricts(selectedState)
     : []
 
-  function submitEnquiry(event: FormEvent<HTMLFormElement>) {
+  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const enquiryLines = [
-      'Seed product enquiry',
-      `Product: ${productName}`,
-      `Farmer / Contact Name: ${formData.get('farmerName')}`,
-      `Email: ${formData.get('email')}`,
-      `Phone number: +91 ${formData.get('phone')}`,
-    ]
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const farmerName = String(formData.get('farmerName') ?? '').trim()
+    const phone = String(formData.get('phone') ?? '').trim()
+    const email = String(formData.get('email') ?? '').trim()
     const stateCode = String(formData.get('state') ?? '')
     const state = INDIAN_STATES.find((stateOption) => stateOption.code === stateCode)?.name ?? ''
     const message = String(formData.get('message') ?? '').trim()
-    if (state) enquiryLines.push(`State: ${state}`)
-    if (district.trim()) enquiryLines.push(`District: ${district.trim()}`)
-    if (message) enquiryLines.push(`Message: ${message}`)
 
-    const enquiry = enquiryLines.join('\n')
-    const subject = `Seed product enquiry - ${productName}`
-    const url = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(enquiry)}`
+    setIsSubmitting(true)
+    setSubmissionStatus('')
 
-    setEmailUrl(url)
-    const emailWindow = window.open(url, '_blank')
-    if (emailWindow) {
-      emailWindow.opener = null
-      setSubmissionStatus('Email app opened with your enquiry addressed to our team. Press Send to deliver it.')
-    } else {
-      setSubmissionStatus('Pop-up blocked. Use the link below to open your email app.')
+    try {
+      const response = await fetch(ENQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `Seed product enquiry - ${productName}`,
+          _replyto: email,
+          _template: 'table',
+          Product: productName,
+          Name: farmerName,
+          Phone: `+91 ${phone}`,
+          Email: email,
+          State: state,
+          District: district.trim(),
+          Message: message || 'N/A',
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to submit enquiry')
+      }
+
+      form.reset()
+      setSelectedState('')
+      setDistrict('')
+      setSubmissionStatus(
+        'Thank you! Your enquiry has been sent directly to our team. We will contact you soon.',
+      )
+    } catch {
+      setSubmissionStatus(
+        'Could not send your enquiry right now. Please try again or call us at +91 82770-00075.',
+      )
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -153,19 +176,14 @@ export function ProductEnquiryForm({ productName }: ProductEnquiryFormProps) {
           </div>
           <div className="product-enquiry-footer">
             <small><span aria-hidden="true">*</span> Required fields</small>
-            <button className="button product-enquiry-submit" type="submit">
-              Submit
+            <button className="button product-enquiry-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : 'Submit'}
             </button>
           </div>
         </form>
         {submissionStatus && (
           <p className="product-enquiry-status" role="status">
-            {submissionStatus}{' '}
-            {emailUrl && (
-              <a href={emailUrl}>
-                Continue to Email
-              </a>
-            )}
+            {submissionStatus}
           </p>
         )}
       </div>

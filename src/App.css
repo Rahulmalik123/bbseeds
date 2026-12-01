@@ -801,6 +801,12 @@
   background: #087c47;
 }
 
+.product-enquiry-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .product-enquiry-status {
   margin: 12px 0 0;
 }
