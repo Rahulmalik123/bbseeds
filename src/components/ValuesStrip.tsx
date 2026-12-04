@@ -12,12 +12,34 @@ const QUALITY_MESSAGES = [
 ]
 
 const LAB_IMAGES = [
-  ['/lab-images/germination-closeup.jpg', 'Seed germination test under laboratory inspection'],
-  ['/lab-images/germination-chamber.jpg', 'Seed germination testing chamber'],
-  ['/lab-images/germination-test.jpg', 'Seed germination and viability testing'],
-  ['/lab-images/seed-testing-lab.png', 'Certified seed testing laboratory'],
-  ['/lab-images/icar-seed-lab.jpg', 'Agricultural seed laboratory facility'],
-  ['/lab-images/testing-seed-starch.jpg', 'Seed starch quality testing'],
+  [
+    'https://www.sgs.com/-/media/sgscorp/images/temporary/hero-agricultural-commodities-testing-1600px.cdn.en-CA.png',
+    'Agricultural commodities and seed quality testing',
+  ],
+  [
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUSxiVtmF8l881C_tsCnh5YCpThjuhZf8xpXOK4_EYN7gVUYDpMjihawM&s=10',
+    'Seed testing laboratory inspection',
+  ],
+  [
+    'https://4.imimg.com/data4/IO/UQ/MY-2581604/grain-testing-laboratory-500x500.jpeg',
+    'Grain and seed testing laboratory',
+  ],
+  [
+    'https://content.jdmagicbox.com/v2/comp/dhanbad/l3/9999px326.x326.200921160418.y7l3/catalogue/rexeon-solutions-pvt-ltd-combined-bldg-road-dhanbad-laboratory-testing-for-chemicals-g74vc1fuwo.jpg',
+    'Laboratory quality assurance testing',
+  ],
+  [
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWfzOUmHxW-Nh23Z9WNLvhLq9q2gM8xAGVTNeh2G9v8sgv7A_eNh6Apfg&s=10',
+    'Seed purity and germination testing',
+  ],
+  [
+    'https://alphatesthouse.com/images/services/ser19-1.jpg',
+    'Seed sample analysis in testing lab',
+  ],
+  [
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLPL8Acc0pEO1afSVlY4KlZ1Vl-V5IkmFmZorr6m91BJsCpnkLHasrPaFP&s=10',
+    'Certified agricultural seed testing facility',
+  ],
 ] as const
 
 export function ValuesStrip() {
@@ -143,15 +165,24 @@ export function ValuesStrip() {
   const message = QUALITY_MESSAGES[activeMessage]
 
   return (
-    <section className="quality-section" aria-labelledby="quality-heading">
-      <div className="quality-content">
+    <section className="bg-section text-ink" aria-labelledby="quality-heading">
+      <div className="min-h-auto px-[6%] pt-[42px] pb-[38px] text-center md:min-h-[372px] md:px-[5%] md:pt-[58px] md:pb-[52px] lg:px-[9%]">
         <div className="quality-heading" key={activeMessage}>
-          <h2 id="quality-heading">{message.heading}</h2>
-          <p>{message.text}</p>
+          <h2
+            id="quality-heading"
+            className="m-0 flex h-auto items-center justify-center font-display text-[24px] leading-[1.18] text-ink md:h-[54px] md:text-[clamp(32px,4vw,46px)] md:leading-[1.08]"
+          >
+            {message.heading}
+          </h2>
+          <p className="mx-auto mt-2.5 mb-[18px] h-auto max-w-[340px] text-[12.5px] leading-[1.5] text-muted md:mt-3 md:mb-7 md:h-12 md:max-w-[740px] md:text-[14px] md:leading-[1.7]">
+            {message.text}
+          </p>
         </div>
         <div
           ref={galleryRef}
-          className={`quality-gallery${isDragging ? ' is-dragging' : ''}`}
+          className={`quality-gallery h-[170px] touch-pan-x touch-pan-y select-none overflow-x-auto overflow-y-hidden [mask-image:linear-gradient(to_right,transparent_0,black_3%,black_97%,transparent_100%)] [scrollbar-width:none] md:h-[196px] [&::-webkit-scrollbar]:hidden ${
+            isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
           aria-label="Seed testing and quality assurance"
           onScroll={wrapGalleryScroll}
           onMouseEnter={() => {
@@ -167,10 +198,13 @@ export function ValuesStrip() {
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
         >
-          <div className="quality-gallery-track">
+          <div className="flex h-[170px] w-max gap-4 md:h-[196px]">
             {LAB_IMAGES.concat(LAB_IMAGES).map(([src, alt], index) => (
-              <figure key={`${src}-${index}`}>
-                <img src={src} alt={alt} draggable={false} />
+              <figure
+                className="m-0 h-[170px] w-[238px] shrink-0 overflow-hidden rounded-xl bg-photo-placeholder md:h-[196px] md:w-[clamp(280px,29vw,390px)]"
+                key={`${src}-${index}`}
+              >
+                <img className="block h-full w-full object-cover" src={src} alt={alt} draggable={false} />
               </figure>
             ))}
           </div>

@@ -29,7 +29,7 @@ function App() {
   }, [selectedProduct])
 
   return (
-    <div className="site-shell">
+    <div className="mx-auto w-full max-w-[1600px] overflow-x-clip bg-white">
       <SiteHeader searchTerm={searchTerm} onSearchChange={setSearchTerm} />
       <main>
         {isContactPage ? (

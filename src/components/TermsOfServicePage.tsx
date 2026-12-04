@@ -35,16 +35,17 @@ export function TermsOfServicePage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of Service' }]}
       />
 
-      <section className="legal-section" aria-label="Terms of Service">
-        <div className="legal-container">
-          <p className="legal-subtitle">TERMS AND CONDITIONS</p>
-          <p className="legal-updated">Last updated: August 13, 2026</p>
+      <section className="bg-white px-[clamp(20px,9%,120px)] py-[clamp(44px,6vw,76px)]" aria-label="Terms of Service">
+        <div className="mx-auto max-w-[960px] leading-[1.75] text-ink [&_a]:font-semibold [&_a]:text-gold-dark [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink [&_h2]:mt-9 [&_h2]:mb-3.5 [&_h2]:scroll-mt-[108px] [&_h2]:font-display [&_h2]:text-[21px] [&_h2]:leading-[1.2] [&_h2]:text-ink md:[&_h2]:text-[clamp(24px,3vw,32px)] [&_h3]:mt-6 [&_h3]:mb-2.5 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:text-ink md:[&_h3]:text-[20px] [&_h4]:mt-[18px] [&_h4]:mb-2 [&_h4]:text-[17px] [&_h4]:font-bold [&_h4]:text-ink [&_li]:mb-2.5 [&_li]:text-[14px] md:[&_li]:text-[15px] [&_li_strong]:text-ink [&_p]:mt-0 [&_p]:mb-3.5 [&_p]:text-[14px] [&_p]:text-muted md:[&_p]:text-[15px] [&_ul]:mt-0 [&_ul]:mb-[18px] [&_ul]:pl-6 [&_ul]:text-muted">
+          <p className="!mb-1.5 !text-[14px] !font-bold !tracking-[0.08em] !uppercase !text-gold-dark">TERMS AND CONDITIONS</p>
+          <p className="!mb-7 !text-[15px] !font-semibold !text-muted">Last updated: August 13, 2026</p>
 
           <h2>AGREEMENT TO OUR LEGAL TERMS</h2>
           <p>
-            We are Bhalsi Brother Seeds Pvt. Ltd., doing business as BBSeeds and BBS Seeds
+            We are Bhalsi Brother Seeds, doing business as BBSeeds and BBS Seeds
             (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; &quot;our&quot;), a company
-            registered in India at Hisar, Haryana - 125001.
+            registered in India at M/S BHALSI BROTHER SEEDS, Near Bhartiya Niketan Sr. Sec.
+            School, Village - Bhalsi, Teh. - Madlauda, Distt. - Panipat, Haryana.
           </p>
           <p>
             We operate the website{' '}
@@ -57,12 +58,13 @@ export function TermsOfServicePage() {
             <a href="mailto:bhalsibrotherseeds0075@gmail.com">
               bhalsibrotherseeds0075@gmail.com
             </a>
-            , or by mail to Bhalsi Brother Seeds Pvt. Ltd., Hisar, Haryana - 125001, India.
+            , or by mail to M/S BHALSI BROTHER SEEDS, Near Bhartiya Niketan Sr. Sec. School,
+            Village - Bhalsi, Teh. - Madlauda, Distt. - Panipat, Haryana, India.
           </p>
           <p>
             These Legal Terms constitute a legally binding agreement made between you, whether
-            personally or on behalf of an entity (&quot;you&quot;), and Bhalsi Brother Seeds Pvt.
-            Ltd., concerning your access to and use of the Services. You agree that by accessing the
+            personally or on behalf of an entity (&quot;you&quot;), and Bhalsi Brother Seeds,
+            concerning your access to and use of the Services. You agree that by accessing the
             Services, you have read, understood, and agreed to be bound by all of these Legal Terms.
             IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED
             FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
@@ -89,9 +91,9 @@ export function TermsOfServicePage() {
           <p>We recommend that you print a copy of these Legal Terms for your records.</p>
 
           <h2>TABLE OF CONTENTS</h2>
-          <ol className="legal-toc">
+          <ol className="mb-[18px] grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-6 gap-y-2 rounded-[14px] border border-gold-border bg-surface px-6 py-5 pl-6">
             {tableOfContents.map((item) => (
-              <li key={item.id}>
+              <li className="!mb-0" key={item.id}>
                 <a href={`#${item.id}`}>{item.label}</a>
               </li>
             ))}
@@ -566,7 +568,7 @@ export function TermsOfServicePage() {
           <h2 id="law">12. GOVERNING LAW</h2>
           <p>
             These Legal Terms shall be governed by and defined following the laws of India. Bhalsi
-            Brother Seeds Pvt. Ltd. and yourself irrevocably consent that the courts of India shall
+            Brother Seeds and yourself irrevocably consent that the courts of India shall
             have exclusive jurisdiction to resolve any dispute which may arise in connection with
             these Legal Terms.
           </p>
@@ -590,7 +592,7 @@ export function TermsOfServicePage() {
             Arbitration Chamber (Belgium, Brussels, Avenue Louise, 146) according to the Rules of
             this ICAC, which, as a result of referring to it, is considered as the part of this
             clause. The number of arbitrators shall be two (2). The seat, or legal place, or
-            arbitration shall be Hisar, India. The language of the proceedings shall be English. The
+            arbitration shall be Panipat, Haryana, India. The language of the proceedings shall be English. The
             governing law of these Legal Terms shall be substantive law of India.
           </p>
           <h3>Restrictions</h3>
@@ -749,13 +751,13 @@ export function TermsOfServicePage() {
 
           <h2 id="addclause">22. CONSENT FOR COMMUNICATION</h2>
           <p>
-            I hereby authorize and give consent to Bhalsi Brother Seeds Pvt. Ltd. to send me, either
+            I hereby authorize and give consent to Bhalsi Brother Seeds to send me, either
             through itself or through any third party service provider, from time to time various
             information alerts, SMS, other messages or calls or commercial communication, and other
             services on the aforesaid listed telephone numbers, whether these numbers are registered
             with National Do Not Call Registry / listed in National Customer Preference Register or
             not. I also confirm that by sending any of such messages or calls, I will not hold
-            Bhalsi Brother Seeds Pvt. Ltd. or its third party service provider liable to institute
+            Bhalsi Brother Seeds or its third party service provider liable to institute
             complaint under the Telecom Commercial Communications Customer Preference (TRAI)
             Regulations, 2010 or such other applicable regulations including any amendment thereof,
             as may be applicable from time to time. It will be auto renewed every month and if you
@@ -772,11 +774,13 @@ export function TermsOfServicePage() {
             regarding use of the Services, please contact us at:
           </p>
           <p>
-            <strong>Bhalsi Brother Seeds Pvt. Ltd.</strong>
+            <strong>M/S BHALSI BROTHER SEEDS</strong>
             <br />
-            Hisar, Haryana - 125001
+            Near Bhartiya Niketan Sr. Sec. School,
             <br />
-            India
+            Village - Bhalsi, Teh. - Madlauda,
+            <br />
+            Distt. - Panipat, Haryana, India
             <br />
             Phone: <a href="tel:+918277000075">+91 82770-00075</a>
             <br />

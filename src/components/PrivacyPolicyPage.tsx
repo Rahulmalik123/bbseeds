@@ -9,9 +9,9 @@ export function PrivacyPolicyPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
       />
 
-      <section className="legal-section" aria-label="Privacy Policy">
-        <div className="legal-container">
-          <p className="legal-updated">Last updated: August 12, 2026</p>
+      <section className="bg-white px-[clamp(20px,9%,120px)] py-[clamp(44px,6vw,76px)]" aria-label="Privacy Policy">
+        <div className="mx-auto max-w-[960px] leading-[1.75] text-ink [&_a]:font-semibold [&_a]:text-gold-dark [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink [&_h2]:mt-9 [&_h2]:mb-3.5 [&_h2]:scroll-mt-[108px] [&_h2]:font-display [&_h2]:text-[21px] [&_h2]:leading-[1.2] [&_h2]:text-ink md:[&_h2]:text-[clamp(24px,3vw,32px)] [&_h3]:mt-6 [&_h3]:mb-2.5 [&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:text-ink md:[&_h3]:text-[20px] [&_h4]:mt-[18px] [&_h4]:mb-2 [&_h4]:text-[17px] [&_h4]:font-bold [&_h4]:text-ink [&_li]:mb-2.5 [&_li]:text-[14px] md:[&_li]:text-[15px] [&_li_strong]:text-ink [&_p]:mt-0 [&_p]:mb-3.5 [&_p]:text-[14px] [&_p]:text-muted md:[&_p]:text-[15px] [&_ul]:mt-0 [&_ul]:mb-[18px] [&_ul]:pl-6 [&_ul]:text-muted">
+          <p className="!mb-7 !text-[15px] !font-semibold !text-muted">Last updated: August 12, 2026</p>
 
           <p>
             This Privacy Policy describes Our policies and procedures on the collection, use and
@@ -46,8 +46,9 @@ export function PrivacyPolicyPage() {
             </li>
             <li>
               <strong>Company</strong> (referred to as either &quot;the Company&quot;,
-              &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in this Agreement) refers to Bhalsi
-              Brother Seeds Pvt. Ltd., Hisar, Haryana - 125001, India.
+              &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in this Agreement) refers to M/S
+              BHALSI BROTHER SEEDS, Near Bhartiya Niketan Sr. Sec. School, Village - Bhalsi, Teh. -
+              Madlauda, Distt. - Panipat, Haryana, India.
             </li>
             <li>
               <strong>Cookies</strong> are small files that are placed on Your computer, mobile
@@ -81,7 +82,7 @@ export function PrivacyPolicyPage() {
               duration of a page visit).
             </li>
             <li>
-              <strong>Website</strong> refers to BBSeeds (Bhalsi Brother Seeds Pvt. Ltd.), accessible
+              <strong>Website</strong> refers to BBSeeds (Bhalsi Brother Seeds), accessible
               from{' '}
               <a href="/">
                 bbseeds.in
@@ -437,7 +438,10 @@ export function PrivacyPolicyPage() {
                 bhalsibrotherseeds0075@gmail.com
               </a>
             </li>
-            <li>By mail: Bhalsi Brother Seeds Pvt. Ltd., Hisar, Haryana - 125001, India</li>
+            <li>
+              By mail: M/S BHALSI BROTHER SEEDS, Near Bhartiya Niketan Sr. Sec. School, Village -
+              Bhalsi, Teh. - Madlauda, Distt. - Panipat, Haryana, India
+            </li>
           </ul>
         </div>
       </section>
