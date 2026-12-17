@@ -257,14 +257,14 @@ export function SiteHeader({ searchTerm, onSearchChange }: SiteHeaderProps) {
             <div className="absolute top-[calc(100%+12px)] -left-3.5 z-[4] flex min-w-[175px] flex-col gap-0.5 border border-border bg-surface p-[7px] shadow-[0_8px_20px_#342b0c1a]">
               <a
                 className="whitespace-nowrap px-[11px] py-2.5 text-[13px] hover:bg-gold-tint"
-                href="/#shop"
+                href="/?category=wheat#shop"
                 onClick={closeProductDropdown}
               >
                 Wheat Seeds
               </a>
               <a
                 className="whitespace-nowrap px-[11px] py-2.5 text-[13px] hover:bg-gold-tint"
-                href="/#shop"
+                href="/?category=paddy#shop"
                 onClick={closeProductDropdown}
               >
                 Paddy Seeds
@@ -403,7 +403,7 @@ export function SiteHeader({ searchTerm, onSearchChange }: SiteHeaderProps) {
             <div className="flex flex-col border-b border-border bg-surface pt-1 pb-2 pl-4">
               <a
                 className="px-2 py-2.5 text-[15px] font-medium text-muted hover:text-gold-dark"
-                href="/#shop"
+                href="/?category=wheat#shop"
                 onClick={closeMobileMenu}
                 tabIndex={isMobileMenuOpen ? 0 : -1}
               >
@@ -411,7 +411,7 @@ export function SiteHeader({ searchTerm, onSearchChange }: SiteHeaderProps) {
               </a>
               <a
                 className="px-2 py-2.5 text-[15px] font-medium text-muted hover:text-gold-dark"
-                href="/#shop"
+                href="/?category=paddy#shop"
                 onClick={closeMobileMenu}
                 tabIndex={isMobileMenuOpen ? 0 : -1}
               >

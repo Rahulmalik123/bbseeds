@@ -7,7 +7,14 @@ type ProductSectionProps = {
 }
 
 export function ProductSection({ searchTerm }: ProductSectionProps) {
-  const [activeCategory, setActiveCategory] = useState(productCategories[0])
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const requestedCategory = new URLSearchParams(window.location.search).get('category')
+    return (
+      productCategories.find(
+        (category) => category.toLowerCase() === requestedCategory?.toLowerCase(),
+      ) ?? productCategories[0]
+    )
+  })
   const normalizedSearch = searchTerm.trim().toLowerCase()
   const searchCategory = productCategories.find(
     (category) =>
@@ -15,6 +22,19 @@ export function ProductSection({ searchTerm }: ProductSectionProps) {
       normalizedSearch.split(/\s+/).includes(category.toLowerCase()),
   )
   const selectedCategory = searchCategory ?? activeCategory
+
+  function selectCategory(category: string) {
+    setActiveCategory(category)
+
+    const url = new URL(window.location.href)
+    if (category === productCategories[0]) {
+      url.searchParams.delete('category')
+    } else {
+      url.searchParams.set('category', category.toLowerCase())
+    }
+    window.history.replaceState(window.history.state, '', url)
+  }
+
   const visibleProducts = products.filter((product) => {
     const matchesCategory =
       selectedCategory === productCategories[0] || product.category === selectedCategory
@@ -45,7 +65,7 @@ export function ProductSection({ searchTerm }: ProductSectionProps) {
                   : 'bg-transparent text-muted hover:bg-gold-tint hover:text-ink'
               }`}
               key={category}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => selectCategory(category)}
               type="button"
             >
               {category}

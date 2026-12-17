@@ -7,8 +7,8 @@ const quickLinks = [
 ]
 
 const productLinks = [
-  { label: 'Wheat Seeds', href: '/#shop' },
-  { label: 'Paddy Seeds', href: '/#shop' },
+  { label: 'Wheat Seeds', href: '/?category=wheat#shop' },
+  { label: 'Paddy Seeds', href: '/?category=paddy#shop' },
 ]
 
 function LinkArrowBadge() {
