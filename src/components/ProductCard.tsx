@@ -16,7 +16,7 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </div>
       <div className="flex min-h-[2.8em] items-center justify-center px-2 pt-1.5 pb-0 text-center md:min-h-[3.2em] md:px-3 md:pt-3">
-        <h3 className="m-0 line-clamp-2 font-display text-[13.5px] leading-[1.25] font-bold text-[#234b3d] md:text-[21px] md:leading-[1.3]">
+        <h3 className="m-0 line-clamp-2 font-body text-[13.5px] leading-[1.25] font-semibold tracking-[0.01em] text-[#234b3d] md:text-[21px] md:leading-[1.3]">
           {product.name}
         </h3>
       </div>
@@ -24,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <ProductRating rating={product.rating} reviewCount={product.reviewCount} isCard />
       </div>
       <a
-        className="mt-auto mb-3 inline-flex items-center justify-center self-center rounded-[6px] border border-[#009f55] bg-[#009f55] px-4 py-[7px] text-[12px] font-bold text-white no-underline transition-colors duration-150 hover:border-[#087c47] hover:bg-[#087c47] md:mb-4 md:rounded-[7px] md:px-[23px] md:py-[9px] md:text-[13px]"
+        className="mt-auto mb-3 inline-flex items-center justify-center self-center rounded-[6px] border border-[#009f55] bg-[#009f55] px-3 py-[5px] text-[11px] font-bold text-white no-underline transition-colors duration-150 hover:border-[#087c47] hover:bg-[#087c47] md:mb-4 md:rounded-[7px] md:px-[23px] md:py-[9px] md:text-[13px]"
         href={`/?product=${product.id}`}
       >
         Read More

@@ -5,6 +5,7 @@ import { AboutSection } from './components/AboutSection'
 import { HeroSection } from './components/HeroSection'
 import { ProductDetailPage } from './components/ProductDetailPage'
 import { ProductSection } from './components/ProductSection'
+import { SeedHighlightsSection } from './components/SeedHighlightsSection'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { TestimonialsSection } from './components/TestimonialsSection'
@@ -44,6 +45,7 @@ function App() {
           <>
             <HeroSection />
             <AboutSection />
+            <SeedHighlightsSection />
             <ValuesStrip />
             <ProductSection searchTerm={searchTerm} />
             <TestimonialsSection />

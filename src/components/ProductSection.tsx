@@ -9,9 +9,15 @@ type ProductSectionProps = {
 export function ProductSection({ searchTerm }: ProductSectionProps) {
   const [activeCategory, setActiveCategory] = useState(productCategories[0])
   const normalizedSearch = searchTerm.trim().toLowerCase()
+  const searchCategory = productCategories.find(
+    (category) =>
+      category !== productCategories[0] &&
+      normalizedSearch.split(/\s+/).includes(category.toLowerCase()),
+  )
+  const selectedCategory = searchCategory ?? activeCategory
   const visibleProducts = products.filter((product) => {
     const matchesCategory =
-      activeCategory === productCategories[0] || product.category === activeCategory
+      selectedCategory === productCategories[0] || product.category === selectedCategory
     const matchesSearch =
       !normalizedSearch ||
       `${product.name} ${product.variety} ${product.category}`
@@ -34,7 +40,7 @@ export function ProductSection({ searchTerm }: ProductSectionProps) {
           {productCategories.map((category) => (
             <button
               className={`cursor-pointer border-0 px-2.5 py-2 text-[12px] font-semibold transition-all duration-150 md:px-3.5 md:py-2 md:text-[13px] ${
-                activeCategory === category
+                selectedCategory === category
                   ? 'bg-[#1f5d35] text-white'
                   : 'bg-transparent text-muted hover:bg-gold-tint hover:text-ink'
               }`}
